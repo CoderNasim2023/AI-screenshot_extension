@@ -1,0 +1,67 @@
+/* স্ক্রিনশট সিলেক্শনের জন্য স্টাইল */
+
+#screenshot-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  cursor: crosshair;
+  z-index: 2147483647;
+  user-select: none;
+}
+
+#screenshot-selection {
+  position: fixed;
+  border: 2px dashed #667eea;
+  background: rgba(102, 126, 234, 0.15);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.3);
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+/* সিলেক্শন কর্নার মার্কার */
+#screenshot-selection::before,
+#screenshot-selection::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #667eea;
+  border-radius: 50%;
+}
+
+#screenshot-selection::before {
+  top: -4px;
+  left: -4px;
+}
+
+#screenshot-selection::after {
+  bottom: -4px;
+  right: -4px;
+}
+
+/* টুলটিপ */
+.screenshot-tooltip {
+  position: fixed;
+  background: #333;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-family: Arial, sans-serif;
+  z-index: 2147483647;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.screenshot-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: #333;
+}
